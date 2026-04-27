@@ -6,30 +6,26 @@ import time
 from pathlib import Path
 import mlflow.pyfunc
 import os
-
-
 from prometheus_fastapi_instrumentator import Instrumentator
 from prometheus_client import Counter, Histogram
+from utils import load_config
 
 app = FastAPI(title="Used Car Price Prediction API")
 
-# BASE_DIR = Path(__file__).resolve().parent
-# MODEL_PATH = BASE_DIR / "models" / "price_model_RF_v1.pkl"
+CONFIG = load_config()
 
-# model = joblib.load(MODEL_PATH)
-
-# ---------------- MLflow Connection ---------------- #
-MLFLOW_TRACKING_URI = os.getenv("MLFLOW_TRACKING_URI", "http://mlflow:5000")
+# MLflow Connection
+MLFLOW_TRACKING_URI = CONFIG["mlflow"]["uri"]
 
 mlflow.set_tracking_uri(MLFLOW_TRACKING_URI)
 
 # Load Production model from Registry
-MODEL_URI = "models:/CarPriceModel/Production"
+MODEL_URI = CONFIG["mlflow"]["model_uri"]
 
 model = mlflow.pyfunc.load_model(MODEL_URI)
 
 
-# ---------------- Prometheus Custom Metrics ---------------- #
+# Prometheus Custom Metrics
 PREDICTION_COUNT = Counter(
     "prediction_requests_total",
     "Total prediction requests"
@@ -45,7 +41,7 @@ PREDICTION_LATENCY = Histogram(
     "Prediction latency in seconds"
 )
 
-# ---------------- Request Schema ---------------- #
+# Request Schema
 class CarInput(BaseModel):
     company: str
     model_name: str
@@ -57,10 +53,10 @@ class CarInput(BaseModel):
     condition: str
     seller_location: str
 
-# ---------------- Auto API Metrics ---------------- #
+# Auto API Metrics
 Instrumentator().instrument(app).expose(app)
 
-# ---------------- Health Checks ---------------- #
+#  Health Checks
 @app.get("/health")
 def health():
     return {"status": "healthy"}
@@ -69,7 +65,7 @@ def health():
 def ready():
     return {"status": "ready"}
 
-# ---------------- Prediction ---------------- #
+# Prediction
 @app.post("/predict")
 def predict(data: CarInput):
 

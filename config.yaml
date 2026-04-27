@@ -1,0 +1,27 @@
+project:
+  name: smart-price-estimator
+
+paths:
+  raw_data: ml_pipeline/data/raw/OLX_cars_dataset00.csv
+  processed_data: ml_pipeline/data/processed/preprocessed.pkl
+  injested_data: ml_pipeline/data/processed/injested.csv
+  processed_dir: ml_pipeline/data/processed
+  model_path: models/price_model.pkl
+
+training:
+  test_size: 0.2
+  random_state: 42
+
+model:
+  type: random_forest
+  n_estimators: 200
+  max_depth: 10
+
+mlflow:
+  uri: http://mlflow:5000
+  experiment: used-car-price-estimator
+  model_name: CarPriceModel
+  model_uri: models:/CarPriceModel/Production
+
+backend:
+  uri: http://backend:8000

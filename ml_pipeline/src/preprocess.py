@@ -7,12 +7,12 @@ from sklearn.preprocessing import OneHotEncoder
 from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
 from pathlib import Path
+from utils import load_config
 
-BASE_DIR = Path(__file__).resolve().parents[1]
+CONFIG = load_config()
 
-INPUT_PATH = BASE_DIR / "data" / "processed" / "ingested.csv"
-
-OUT_PATH = BASE_DIR / "data" / "processed"/ "preprocessed_v1.pkl"
+INPUT_PATH = CONFIG["paths"]["injested_data"]
+OUT_PATH = CONFIG["paths"]["processed_dir"]
 
 def run():
     df = pd.read_csv(INPUT_PATH)

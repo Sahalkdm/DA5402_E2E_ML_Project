@@ -6,18 +6,25 @@ from sklearn.pipeline import Pipeline
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_absolute_error, r2_score
 from pathlib import Path
+from utils import load_config
 
-BASE_DIR = Path(__file__).resolve().parents[1]
+CONFIG = load_config()
 
-DATA_PATH = BASE_DIR / "data" / "processed" / "preprocessed_v1.pkl"
-MODEL_PATH = Path(__file__).resolve().parents[2] / "models" / "price_model_RF_v1.pkl"
+DATA_PATH = CONFIG["paths"]["processed_data"]
+MODEL_PATH = CONFIG["paths"]["model_path"]
+
+MLFLOW_URI = CONFIG["mlflow"]["uri"]
+MLFLOW_EXP_NAME = CONFIG["mlflow"]["experiment"]
+MLFLOW_MODEL_NAME = CONFIG["mlflow"]["model_name"]
+
+
 
 def run():
     X_train, X_test, y_train, y_test, preprocessor = joblib.load(DATA_PATH)
 
     # mlflow.set_tracking_uri("http://localhost:5000")
-    mlflow.set_tracking_uri("http://mlflow:5000")
-    mlflow.set_experiment("used-car-price-estimator")
+    mlflow.set_tracking_uri(MLFLOW_URI)
+    mlflow.set_experiment(MLFLOW_EXP_NAME)
 
     with mlflow.start_run():
 
@@ -51,7 +58,7 @@ def run():
         mlflow.sklearn.log_model(
             sk_model=model,
             artifact_path="model",
-            registered_model_name="CarPriceModel"
+            registered_model_name=MLFLOW_MODEL_NAME
         )
 
         joblib.dump(model, MODEL_PATH)

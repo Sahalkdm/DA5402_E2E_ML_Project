@@ -1,5 +1,9 @@
 import streamlit as st
 import requests
+from utils import load_config
+
+CONFIG = load_config()
+BACKEND_URI = CONFIG["backend"]["uri"]
 
 st.title("🚗 Smart Car Price Estimator")
 
@@ -36,7 +40,7 @@ if st.button("Predict Price"):
 
     try:
         # Use 'backend' as the hostname because they are in the same Docker network
-        res = requests.post("http://backend:8000/predict", json=payload)
+        res = requests.post(f"{BACKEND_URI}/predict", json=payload)
         
         if res.status_code == 200:
             prediction = res.json()

@@ -1,17 +1,13 @@
 import pandas as pd
 import os
 from pathlib import Path
+from utils import load_config
 
+CONFIG = load_config()
 
-# RAW_PATH = "data/raw/OLX_cars_dataset00.csv"
-# OUT_PATH = "data/processed/ingested.csv"
-
-# Current file -> src/
-BASE_DIR = Path(__file__).resolve().parents[1]   # ml_pipeline/
-
-RAW_PATH = BASE_DIR / "data" / "raw" / "OLX_cars_dataset00.csv"
-OUT_DIR = BASE_DIR / "data" / "processed"
-OUT_PATH = OUT_DIR / "ingested.csv"
+RAW_PATH = CONFIG["paths"]["raw_data"]
+OUT_PATH = CONFIG["paths"]["injested_data"]
+OUT_DIR = CONFIG["paths"]["processed_dir"]
 
 def run():
     print(f"Reading file: {RAW_PATH}")
