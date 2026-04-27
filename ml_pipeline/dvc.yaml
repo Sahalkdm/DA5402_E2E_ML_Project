@@ -1,0 +1,25 @@
+stages:
+
+  ingest:
+    cmd: py src/ingest.py
+    deps:
+      - src/ingest.py
+      - data/raw/OLX_cars_dataset00.csv
+    outs:
+      - data/processed/ingested.csv
+
+  preprocess:
+    cmd: py src/preprocess.py
+    deps:
+      - src/preprocess.py
+      - data/processed/ingested.csv
+    outs:
+      - data/processed/preprocessed_v1.pkl
+
+  train:
+    cmd: py src/train.py
+    deps:
+      - src/train.py
+      - data/processed/preprocessed_v1.pkl
+    outs:
+      - models/price_model_RF_v1.pkl

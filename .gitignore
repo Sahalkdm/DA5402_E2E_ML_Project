@@ -1,0 +1,167 @@
+# =========================================================
+# Smart Product Price Estimation System - Root .gitignore
+# Covers Python, ML, DVC, Airflow, Docker, IDE, Logs, OS
+# =========================================================
+# [AI Generated]
+# -----------------------------
+# Python
+# -----------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+*.so
+.python-version
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+dist/
+build/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# -----------------------------
+# Environment / Secrets
+# -----------------------------
+.env
+.env.*
+*.env
+secrets.json
+credentials.json
+
+# -----------------------------
+# Logs
+# -----------------------------
+*.log
+logs/
+log/
+tmp/
+temp/
+
+# -----------------------------
+# OS Files
+# -----------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# -----------------------------
+# IDE / Editor
+# -----------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# -----------------------------
+# ML / Models / Artifacts
+# (keep tracked models if needed)
+# -----------------------------
+*.pkl
+models/*.pkl
+models/*.joblib
+models/*.onnx
+models/*.h5
+models/*.pt
+models/*.pth
+artifacts/
+outputs/
+
+# If you WANT to track a specific model file, uncomment:
+# !models/price_model_RF_v1.pkl
+
+# -----------------------------
+# Data Files
+# Ignore large raw/generated data
+# If using DVC, keep .dvc files tracked
+# -----------------------------
+data/raw/*
+data/processed/*
+data/interim/*
+ml_pipeline/data/raw/*
+ml_pipeline/data/processed/*
+ml_pipeline/data/interim/*
+
+# Keep folder structure
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!ml_pipeline/data/raw/.gitkeep
+!ml_pipeline/data/processed/.gitkeep
+
+# Keep DVC metafiles
+!*.dvc
+!.dvcignore
+
+# -----------------------------
+# DVC Cache
+# -----------------------------
+.dvc/cache/
+.dvc/tmp/
+.dvc/plots/
+
+# -----------------------------
+# MLflow
+# -----------------------------
+mlruns/
+mlartifacts/
+
+# -----------------------------
+# Airflow
+# -----------------------------
+airflow/logs/
+airflow_home/logs/
+airflow_home/airflow.db
+airflow_home/airflow-webserver.pid
+airflow_home/standalone_admin_password.txt
+airflow/__pycache__/
+
+# -----------------------------
+# Prometheus / Grafana
+# -----------------------------
+grafana_data/
+prometheus_data/
+
+# -----------------------------
+# Docker
+# -----------------------------
+*.pid
+*.sock
+docker-compose.override.yml
+
+# -----------------------------
+# Test / Coverage
+# -----------------------------
+.cache/
+nosetests.xml
+coverage.xml
+*.cover
+
+# -----------------------------
+# Node / Frontend (if used)
+# -----------------------------
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.streamlit/secrets.toml
+
+# -----------------------------
+# Mac/Linux Misc
+# -----------------------------
+*.bak
+*.tmp
+*.orig
+

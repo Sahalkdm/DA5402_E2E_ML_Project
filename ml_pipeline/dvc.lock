@@ -1,0 +1,50 @@
+schema: '2.0'
+stages:
+  ingest:
+    cmd: py src/ingest.py
+    deps:
+    - path: data/raw/OLX_cars_dataset00.csv
+      hash: md5
+      md5: 994c802ed6c0bb0ae0b1d8327a681f5e
+      size: 10921085
+    - path: src/ingest.py
+      hash: md5
+      md5: f0ce53190fe965d72f9d395711ab87e1
+      size: 372
+    outs:
+    - path: data/processed/ingested.csv
+      hash: md5
+      md5: fb3f53f721247884e43102e285ffd9de
+      size: 10675871
+  preprocess:
+    cmd: py src/preprocess.py
+    deps:
+    - path: data/processed/ingested.csv
+      hash: md5
+      md5: fb3f53f721247884e43102e285ffd9de
+      size: 10675871
+    - path: src/preprocess.py
+      hash: md5
+      md5: 772e89d6fbd3926df1bccc117125e4cc
+      size: 1972
+    outs:
+    - path: data/processed/preprocessed_v1.pkl
+      hash: md5
+      md5: b38117b44638ab225f938f3ec3417c9c
+      size: 732832
+  train:
+    cmd: py src/train.py
+    deps:
+    - path: data/processed/preprocessed_v1.pkl
+      hash: md5
+      md5: b38117b44638ab225f938f3ec3417c9c
+      size: 732832
+    - path: src/train.py
+      hash: md5
+      md5: 1c0fb0d0de54d1131e4e629553d7317f
+      size: 1460
+    outs:
+    - path: models/price_model_RF_v1.pkl
+      hash: md5
+      md5: e838d94c43e9db30353ce6499018ed87
+      size: 111977187

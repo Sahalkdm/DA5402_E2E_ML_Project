@@ -5,3 +5,5 @@ scikit-learn
 joblib
 requests
 prometheus-fastapi-instrumentator
+prometheus_client
+mlflow==2.9.2
