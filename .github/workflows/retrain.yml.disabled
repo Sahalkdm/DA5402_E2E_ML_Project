@@ -1,0 +1,29 @@
+name: Auto Retrain
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "ml_pipeline/**"
+      - "data/**"
+
+jobs:
+  retrain:
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Dependencies
+        run: |
+          pip install pandas scikit-learn mlflow dvc joblib
+
+      - name: Run DVC Pipeline
+        run: |
+          cd ml_pipeline
+          dvc repro

@@ -123,6 +123,7 @@ mlartifacts/
 # Airflow
 # -----------------------------
 airflow/logs/
+airflow/airflow.db
 airflow_home/logs/
 airflow_home/airflow.db
 airflow_home/airflow-webserver.pid
