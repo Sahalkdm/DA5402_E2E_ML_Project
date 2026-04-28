@@ -51,6 +51,7 @@ logs/
 log/
 tmp/
 temp/
+dvc_storage/
 
 # -----------------------------
 # OS Files
@@ -129,6 +130,7 @@ airflow_home/airflow.db
 airflow_home/airflow-webserver.pid
 airflow_home/standalone_admin_password.txt
 airflow/__pycache__/
+airflow/airflow.db
 
 # -----------------------------
 # Prometheus / Grafana

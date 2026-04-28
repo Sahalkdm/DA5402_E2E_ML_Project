@@ -14,8 +14,8 @@ training:
 
 model:
   type: random_forest
-  n_estimators: 200
-  max_depth: 10
+  n_estimators: 300
+  max_depth: 20
 
 mlflow:
   uri: http://mlflow:5000
