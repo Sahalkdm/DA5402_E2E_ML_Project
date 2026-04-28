@@ -13,6 +13,14 @@ x-airflow-common:
     AIRFLOW__CORE__EXECUTOR: SequentialExecutor
     AIRFLOW__CORE__LOAD_EXAMPLES: "false"
     AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: sqlite:////opt/airflow/airflow.db
+    
+    AIRFLOW__SMTP__SMTP_HOST: sandbox.smtp.mailtrap.io
+    AIRFLOW__SMTP__SMTP_STARTTLS: 'true'
+    AIRFLOW__SMTP__SMTP_SSL: 'false'
+    AIRFLOW__SMTP__SMTP_USER: '28744818c56eee'
+    AIRFLOW__SMTP__SMTP_PASSWORD: 'mailtrap_password'
+    AIRFLOW__SMTP__SMTP_PORT: 2525
+    AIRFLOW__SMTP__SMTP_MAIL_FROM: airflow@mailtrap.io
 
   volumes:
     - ./airflow:/opt/airflow
