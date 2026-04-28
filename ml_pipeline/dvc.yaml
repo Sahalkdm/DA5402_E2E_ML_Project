@@ -1,7 +1,7 @@
 stages:
 
   ingest:
-    cmd: py src/ingest.py
+    cmd: python src/ingest.py
     deps:
       - src/ingest.py
       - data/raw/OLX_cars_dataset00.csv
@@ -9,7 +9,7 @@ stages:
       - data/processed/ingested.csv
 
   preprocess:
-    cmd: py src/preprocess.py
+    cmd: python src/preprocess.py
     deps:
       - src/preprocess.py
       - data/processed/ingested.csv
@@ -17,7 +17,7 @@ stages:
       - data/processed/preprocessed.pkl
 
   train:
-    cmd: py src/train.py
+    cmd: python src/train.py
     deps:
       - src/train.py
       - data/processed/preprocessed.pkl

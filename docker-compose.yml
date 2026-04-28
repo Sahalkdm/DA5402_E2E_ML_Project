@@ -60,6 +60,7 @@ services:
     volumes:
       - ./app:/app
       - ./models:/app/models
+      - ./config.yaml:/app/config.yaml
     depends_on:
       - mlflow
 
@@ -72,16 +73,23 @@ services:
       - ./frontend:/frontend
     depends_on:
       - backend
+    command: streamlit run Home.py
 
   mlflow:
     image: ghcr.io/mlflow/mlflow:v2.9.2
     container_name: mlflow_server
+    user: root  # Add this to fix permission issues on the volume
     ports:
       - "5000:5000"
+    volumes:
+    - ./mlruns:/mlflow
     command: >
       mlflow server
       --host 0.0.0.0
       --port 5000
+      --backend-store-uri sqlite:///mlflow/mlflow.db
+      --artifacts-destination /mlflow/artifacts
+      --serve-artifacts
 
   prometheus:
     image: prom/prometheus

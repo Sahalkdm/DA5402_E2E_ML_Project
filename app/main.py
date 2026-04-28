@@ -9,10 +9,14 @@ import os
 from prometheus_fastapi_instrumentator import Instrumentator
 from prometheus_client import Counter, Histogram
 from utils import load_config
+import logging
 
 app = FastAPI(title="Used Car Price Prediction API")
 
 CONFIG = load_config()
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 # MLflow Connection
 MLFLOW_TRACKING_URI = CONFIG["mlflow"]["uri"]
@@ -22,7 +26,19 @@ mlflow.set_tracking_uri(MLFLOW_TRACKING_URI)
 # Load Production model from Registry
 MODEL_URI = CONFIG["mlflow"]["model_uri"]
 
-model = mlflow.pyfunc.load_model(MODEL_URI)
+model = None
+
+@app.on_event("startup")
+def load_model_on_startup():
+    global model
+    MODEL_URI = CONFIG["mlflow"]["model_uri"]
+    try:
+        logger.info(f"Attempting to load model from: {MODEL_URI}")
+        model = mlflow.pyfunc.load_model(MODEL_URI)
+        logger.info("Model loaded successfully!")
+    except Exception as e:
+        logger.error(f"Model load failed: {e}")
+        logger.warning("System starting WITHOUT model. Predictions will return 503.")
 
 
 # Prometheus Custom Metrics
@@ -68,6 +84,23 @@ def ready():
 # Prediction
 @app.post("/predict")
 def predict(data: CarInput):
+
+    global model
+    MODEL_URI = CONFIG["mlflow"]["model_uri"]
+    try:
+        logger.info(f"Attempting to load model from: {MODEL_URI}")
+        model = mlflow.pyfunc.load_model(MODEL_URI)
+        logger.info("Model loaded successfully!")
+    except Exception as e:
+        logger.error(f"Model load failed: {e}")
+        logger.warning("System starting WITHOUT model. Predictions will return 503.")
+
+
+    if model is None:
+        raise HTTPException(
+            status_code=503, 
+            detail="Model is not available yet. Please run the training pipeline."
+        )
 
     start = time.time()
 

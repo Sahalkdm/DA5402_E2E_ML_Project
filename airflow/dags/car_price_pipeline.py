@@ -37,19 +37,24 @@ with DAG(
         """
     )
 
-    ingest = BashOperator(
-        task_id="ingest_data",
-        bash_command="cd /opt/project && python ml_pipeline/src/ingest.py"
-    )
+    # ingest = BashOperator(
+    #     task_id="ingest_data",
+    #     bash_command="cd /opt/project && python ml_pipeline/src/ingest.py"
+    # )
 
-    preprocess = BashOperator(
-        task_id="preprocess_data",
-        bash_command="cd /opt/project && python ml_pipeline/src/preprocess.py"
-    )
+    # preprocess = BashOperator(
+    #     task_id="preprocess_data",
+    #     bash_command="cd /opt/project && python ml_pipeline/src/preprocess.py"
+    # )
 
-    train = BashOperator(
-        task_id="train_model",
-        bash_command="cd /opt/project && python ml_pipeline/src/train.py"
+    # train = BashOperator(
+    #     task_id="train_model",
+    #     bash_command="cd /opt/project && python ml_pipeline/src/train.py"
+    # )
+
+    run_pipeline = BashOperator(
+        task_id="run_dvc_pipeline",
+        bash_command="cd /opt/project && dvc repro ml_pipeline/dvc.yaml"
     )
 
     validate = BashOperator(
@@ -57,4 +62,4 @@ with DAG(
         bash_command="echo 'Model validation complete'"
     )
 
-    fetch_data >> ingest >> preprocess >> train >> validate
+    fetch_data >> run_pipeline >> validate

@@ -1,20 +1,23 @@
 import pandas as pd
 import joblib
-
+import time
 from sklearn.model_selection import train_test_split
 from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import OneHotEncoder
 from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
 from pathlib import Path
-from utils import load_config
+from utils import load_config, get_path
 
 CONFIG = load_config()
 
-INPUT_PATH = CONFIG["paths"]["injested_data"]
-OUT_PATH = CONFIG["paths"]["processed_dir"]
+INPUT_PATH = get_path(CONFIG["paths"]["injested_data"])
+OUT_PATH = get_path(CONFIG["paths"]["processed_data"])
 
 def run():
+
+    start = time.time()
+
     df = pd.read_csv(INPUT_PATH)
 
     # Remove duplicates
@@ -84,6 +87,10 @@ def run():
     )
 
     print("Preprocessing completed successfully")
+
+    end = time.time()
+
+    print(f"Preprocessing Time: {end-start:.2f}s")
 
 
 if __name__ == "__main__":

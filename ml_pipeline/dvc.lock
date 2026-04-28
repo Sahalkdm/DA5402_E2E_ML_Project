@@ -1,50 +1,54 @@
 schema: '2.0'
 stages:
   ingest:
-    cmd: py src/ingest.py
+    cmd: python src/ingest.py
     deps:
     - path: data/raw/OLX_cars_dataset00.csv
       hash: md5
       md5: 994c802ed6c0bb0ae0b1d8327a681f5e
       size: 10921085
+      isexec: true
     - path: src/ingest.py
       hash: md5
-      md5: f0ce53190fe965d72f9d395711ab87e1
-      size: 372
+      md5: f01ba45497bec16878c6dfbd852595d4
+      size: 696
+      isexec: true
     outs:
     - path: data/processed/ingested.csv
       hash: md5
-      md5: fb3f53f721247884e43102e285ffd9de
-      size: 10675871
+      md5: 58192e5104b09966ad8e8b8cba9a8d47
+      size: 10666892
   preprocess:
-    cmd: py src/preprocess.py
+    cmd: python src/preprocess.py
     deps:
     - path: data/processed/ingested.csv
       hash: md5
-      md5: fb3f53f721247884e43102e285ffd9de
-      size: 10675871
+      md5: 58192e5104b09966ad8e8b8cba9a8d47
+      size: 10666892
     - path: src/preprocess.py
       hash: md5
-      md5: 772e89d6fbd3926df1bccc117125e4cc
-      size: 1972
+      md5: 9173b2c2756a14ea99b7fbb9a57b93bc
+      size: 2223
+      isexec: true
     outs:
-    - path: data/processed/preprocessed_v1.pkl
+    - path: data/processed/preprocessed.pkl
       hash: md5
-      md5: b38117b44638ab225f938f3ec3417c9c
+      md5: 6a8363a8dc5a631596f1a19d25786e99
       size: 732832
   train:
-    cmd: py src/train.py
+    cmd: python src/train.py
     deps:
-    - path: data/processed/preprocessed_v1.pkl
+    - path: data/processed/preprocessed.pkl
       hash: md5
-      md5: b38117b44638ab225f938f3ec3417c9c
+      md5: 6a8363a8dc5a631596f1a19d25786e99
       size: 732832
     - path: src/train.py
       hash: md5
-      md5: 1c0fb0d0de54d1131e4e629553d7317f
-      size: 1460
+      md5: 877d518b9212806b46d2924a76f24296
+      size: 2385
+      isexec: true
     outs:
-    - path: models/price_model_RF_v1.pkl
+    - path: models/price_model.pkl
       hash: md5
-      md5: e838d94c43e9db30353ce6499018ed87
-      size: 111977187
+      md5: a1beccde075e4ced416e4b08ad2ce043
+      size: 74881555
