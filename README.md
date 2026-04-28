@@ -232,6 +232,7 @@ http://localhost:8000/docs
 See full documentation here:
 
 [Project Report](docs/Final_Project_Report.pdf)
+[Project Folder](https://drive.google.com/drive/folders/1f2tvQbcgW7DhjQu2hdGHPftKFS78d0Un?usp=sharing)
 
 If relative links do not open in your platform, browse to:
 
