@@ -77,14 +77,10 @@ Instrumentator().instrument(app).expose(app)
 def health():
     return {"status": "healthy"}
 
-@app.get("/ready")
-def ready():
-    return {"status": "ready"}
-
 # Prediction
 @app.post("/predict")
 def predict(data: CarInput):
-
+    logger.info("Prediction request received")
     global model
     MODEL_URI = CONFIG["mlflow"]["model_uri"]
     try:
@@ -128,8 +124,9 @@ def predict(data: CarInput):
         }
 
     except Exception as e:
+        logger.error("Prediction failed")
         PREDICTION_ERRORS.inc()
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail=str("Error Predicting Price"))
 
 
 

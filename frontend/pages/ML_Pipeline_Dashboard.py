@@ -19,7 +19,7 @@ with col1:
     st.markdown("### 🔗 Tool Links")
     st.markdown("[Airflow](http://localhost:8080)")
     st.markdown("[MLflow](http://localhost:5000)")
-    st.markdown("[Grafana](http://localhost:3000/public-dashboards/7dcb06dc08a64006ab7d0ae1b212becc)")
+    st.markdown("[Grafana](http://localhost:3001/public-dashboards/7dcb06dc08a64006ab7d0ae1b212becc)")
     st.markdown("[Prometheus](http://localhost:9090)")
 
 with col2:
