@@ -44,11 +44,11 @@ stages:
       size: 732832
     - path: src/train.py
       hash: md5
-      md5: 47cad2bcacf1856842b9dbe3d3d20911
-      size: 2385
+      md5: bc0fcad7db6e141a831082a41cf9cb5a
+      size: 3580
       isexec: true
     outs:
     - path: models/price_model.pkl
       hash: md5
-      md5: a59a887dc041cf74cb2ac600269a98d7
-      size: 111977219
+      md5: 49fbb98b120c2655abd9a74c71ba7eb2
+      size: 1963542
